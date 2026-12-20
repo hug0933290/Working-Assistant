@@ -1,0 +1,9 @@
+# Modèles Vosk
+reconnaissance_vocal/models/
+
+# Fichiers Python temporaires
+__pycache__/
+*.py[cod]
+
+# PyCharm
+.idea/
