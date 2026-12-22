@@ -55,11 +55,11 @@ def run_fonction(fonction_list : list[str], asked_fonction : str) -> None:
 
         if asked_fonction == fonction:
 
-            # globals() permet de récuper l'objet fonction à partir de son nom str
+            # globals() permet de récupère l'objet fonction à partir de son nom str
             fonction_obj = globals().get(fonction)
 
             if fonction_obj is None: # si il n'y a pas de fonction globals de ce nom
-                raise ObjectUncallable("Fonction introuvable.")
+                raise ObjectUncallable("Fonction introuvable.  - run_fonction")
 
             if not callable(fonction_obj): # si la fonction n'est pas appelable
                 raise ObjectUncallable("La fonction ne peut être appelée. - run_fonction")
@@ -74,6 +74,7 @@ def run_fonction(fonction_list : list[str], asked_fonction : str) -> None:
             try:
                 # exec() execute du code python de type str.
                 exec(f"{fonction}({arg1})") # (...+ f"({arg1}, {arg2})")
+
             except NameError:
                 raise NameError("La fonction n'est pas défini mais est dans le json. - run_fonction")
 
