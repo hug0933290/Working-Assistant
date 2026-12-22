@@ -58,6 +58,7 @@ def run_fonction(fonction_list : list[str], asked_fonction : str) -> None:
             if callable(fonction_obj): # si la fonction n'est pas appelable
                 raise ObjectUncallable("La fonction ne peut être appelée. - run_fonction")
 
+            # signature(fonction_obj).parameters return un dict des paramètres de la fonction contenue dans fonction_obj
             nb_param = len(signature(fonction_obj).parameters)
 
             for i in range(nb_param):
