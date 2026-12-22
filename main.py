@@ -74,9 +74,6 @@ def run_fonction(fonction_list : list[str], asked_fonction : str) -> None:
             except NameError:
                 raise NameError("La fonction n'est pas défini mais est dans le json. - run_fonction")
 
-        else:
-            pass
-
 
 
 # MAIN LOOP ===========================================================
