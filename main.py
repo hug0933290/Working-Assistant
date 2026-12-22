@@ -68,7 +68,7 @@ def run_fonction(fonction_list : list[str], asked_fonction : str) -> None:
             nb_param = len(signature(fonction_obj).parameters)
 
             for i in range(nb_param):
-                print(f"Fonction : {fonction} | Parameters : {nb_param} => {signature(fonction)}")
+                print(f"Fonction : {fonction} | Parameters : {nb_param} => {signature(fonction_obj)}")
                 arg1 = input("Argument 1 ({documentation}): ".format(documentation=getdoc(fonction)))
 
             try:
