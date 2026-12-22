@@ -45,14 +45,17 @@ def run_fonction(fonction_list : list[str], asked_fonction : str) -> None:
         raise InvalidlyType("Le type de fonction invalide. - run_fonction")
 
     # Si la fonction demander n'est pas dans la list des fonctions existante.
-    if asked_fonction not in fonction_list :
+    if asked_fonction not in fonction_list:
         raise NotFindFonction("La fonction n'est pas contenue dans le json - run_fonction")
 
 
-    for fonction in fonction_list :
-        asked_fonction = asked_fonction.strip().lower()
-        if asked_fonction == fonction :
+    for fonction in fonction_list:
 
+        asked_fonction = asked_fonction.strip().lower()
+
+        if asked_fonction == fonction:
+
+            # globals() permet de récuper l'objet fonction à partir de son nom str
             fonction_obj = globals().get(fonction)
 
             if callable(fonction_obj): # si la fonction n'est pas appelable
