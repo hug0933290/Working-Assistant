@@ -58,6 +58,9 @@ def run_fonction(fonction_list : list[str], asked_fonction : str) -> None:
             # globals() permet de récuper l'objet fonction à partir de son nom str
             fonction_obj = globals().get(fonction)
 
+            if fonction_obj is None: # si il n'y a pas de fonction globals de ce nom
+                raise ObjectUncallable("Fonction introuvable.")
+
             if not callable(fonction_obj): # si la fonction n'est pas appelable
                 raise ObjectUncallable("La fonction ne peut être appelée. - run_fonction")
 
