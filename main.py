@@ -50,6 +50,7 @@ def run_fonction(fonction_list : list[str], asked_fonction : str) -> None:
 
 
     for fonction in fonction_list :
+        asked_fonction = asked_fonction.strip().lower()
         if asked_fonction == fonction :
 
             fonction_obj = globals().get(fonction)
