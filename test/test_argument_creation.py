@@ -2,7 +2,7 @@ from Exception.global_error import *
 from inspect import signature, getdoc
 
 # FONCTION =======================================
-def test_function(a: int, b: int) -> None:
+def test_function(a: int = 20, b: int = 30) -> None:
     """
     Permet d'additionner 2 nombre
     :param a: str
