@@ -69,7 +69,7 @@ def run_fonction(fonction_list : list[str], asked_fonction : str) -> None:
 
             for i in range(nb_param):
                 print(f"Fonction : {fonction} | Parameters : {nb_param} => {signature(fonction_obj)}")
-                arg1 = input("Argument 1 ({documentation}): ".format(documentation=getdoc(fonction)))
+                arg1 = input("Argument 1 ({documentation}): ")
 
             try:
                 # exec() execute du code python de type str.
@@ -97,6 +97,7 @@ while True:
         all_function = []
         print(f"Erreur : {e}")
 
+    # Besoin de `all_fonction` d'où l'ordre.
     if response == "help":
         print("Voicì la liste des fonctions possible :")
         for i in all_function :
