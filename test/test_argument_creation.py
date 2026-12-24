@@ -17,11 +17,11 @@ nb_param = 2
 fonction = "test_function"
 fonction_obj = test_function
 param = {}
-debug_conform = "⚠️ DEBUG : {txt} >>> {result}"
+debug_format = "⚠️ DEBUG : {txt} >>> {result}"
 
 # CODE OBLIGATOIRE =======================================
 print(f"Fonction : {fonction} | Parameters : {nb_param} --->>> {signature(fonction_obj)}")
-print(getdoc(fonction_obj))
+print("Documentation : " + getdoc(fonction_obj))
 
 # TESTING CODE =======================================
 # Test1 : créer le bon nombre de variables avec exec
@@ -39,24 +39,34 @@ except NameError:
 # Test2 : créer un dictionnaire des arguments associé à sa valeur
 # Résultat :
 
+# RECUPERATION DES ARGUMENTS ================================================
 for i in range(nb_param):
     param[f"Arg{i}"] = (input(f"Argument {i}: "))
 
-nb_param_verify = len(param)
-print(debug_conform.format(txt= "Nombre de paramètre reçu par le dictionnaire", result=nb_param_verify))
-print(debug_conform.format(txt="Le dictionnaire contient",result=param))
 
-for i in param:
-    print(debug_conform.format(txt=f"Argument : {i}", result=param.get(i)))
-    code = f"{fonction}(" + str(param.get(f"arg{i}", None)) + ")"
-    print(code)
+# VERIFICATION DES VALEURS OBTENUE ================================================
+nb_param_verify = len(param)
+print(debug_format.format(txt="Nombre de paramètre reçu par le dictionnaire", result=nb_param_verify))
+print(debug_format.format(txt="Le dictionnaire contient", result=param))
+if nb_param_verify != param:
+    raise ValueError("Le nombre de paramètre reçu par le dictionnaire ne correspond pas au nombre réel de paramètre de la fonction")
+
+
+# AFFICHAGE DES ARGUMENTS ================================================
+for present_arg in param:
+    print(debug_format.format(txt=f"Argument : {present_arg}", result=param.get(present_arg)))
+
+
+# EXECUTION DE LA FONCTION AVEC SES ARGUMENTS ================================================
+exec_fonction = f"{fonction}(" + str(param.get(f"arg{i}", None)) + ")"
+print(exec_fonction)
 
 try:
-    # exec() execute du code python de type str.
+    # exec() execute du code python sous la forme de chaine de caractère (str).
     for param in param:
-        exec(f"{fonction}({param["arg0"]})")
+        exec(exec_fonction)
 
-except NameError:
-    raise NameError("La fonction n'est pas défini mais est dans le json. - run_fonction")
+except NameError as e:
+    print(f"NameError: {e}")
 
 
