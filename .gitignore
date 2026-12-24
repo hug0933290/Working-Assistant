@@ -7,6 +7,3 @@ __pycache__/
 
 # PyCharm
 .idea/
-
-# Test
-/test/
