@@ -3,8 +3,6 @@
 Phase de test en cours. Tout est contenue dans ce fichier.
 """
 # IMPORT ===========================================================
-import json
-from inspect import signature, getdoc
 from fonction.defined.fonctions import *
 from fonction.defined.utils import read_fill, run_fonction
 from Exception.global_error import *
